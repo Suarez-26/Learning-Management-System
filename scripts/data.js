@@ -15,23 +15,33 @@ const LS = {
  * Inicializa datos de muestra si es la primera vez
  */
 function initData() {
-  if (localStorage.getItem('lms_initialized')) return;
+  if (localStorage.getItem('lms_initialized')) {
+    const admins = LS.get('admins');
+    const defaultAdmin = admins.find(admin =>
+      admin.id === 'ADM-001' && admin.email === 'admin@abc.edu.co' && admin.pass === 'admin123'
+    );
+    if (defaultAdmin && !admins.some(admin => admin.email === 'admin@example.com')) {
+      defaultAdmin.email = 'admin@example.com';
+      LS.set('admins', admins);
+    }
+    return;
+  }
 
   // ---- Administrativos ----
   LS.set('admins', [
     {
       id: 'ADM-001', identificacion: '11111111',
       nombres: 'Super', apellidos: 'Admin',
-      email: 'admin@abc.edu.co', pass: 'admin123',
+      email: 'admin@example.com', pass: 'admin123',
       telefono: '3001234567', cargo: 'Rector'
     }
   ]);
 
   // ---- Docentes ----
   LS.set('docentes', [
-    { id: 'DOC-001', codigo: 'DOC-001', identificacion: '22222222', nombres: 'Carlos',  apellidos: 'Mendoza', email: 'cmendoza@abc.edu.co', area: 'Informática',  foto: '' },
-    { id: 'DOC-002', codigo: 'DOC-002', identificacion: '33333333', nombres: 'Laura',   apellidos: 'Torres',  email: 'ltorres@abc.edu.co',  area: 'Matemáticas', foto: '' },
-    { id: 'DOC-003', codigo: 'DOC-003', identificacion: '44444444', nombres: 'Pedro',   apellidos: 'Ramírez', email: 'pramirez@abc.edu.co', area: 'Biología',     foto: '' },
+    { id: 'DOC-001', codigo: 'DOC-001', identificacion: '22222222', nombres: 'Carlos',  apellidos: 'Mendoza', email: 'cmendoza@example.com', area: 'Informática',  foto: '' },
+    { id: 'DOC-002', codigo: 'DOC-002', identificacion: '33333333', nombres: 'Laura',   apellidos: 'Torres',  email: 'ltorres@example.com',  area: 'Matemáticas', foto: '' },
+    { id: 'DOC-003', codigo: 'DOC-003', identificacion: '44444444', nombres: 'Pedro',   apellidos: 'Ramírez', email: 'pramirez@example.com', area: 'Biología',     foto: '' },
   ]);
 
   // ---- Cursos ----

@@ -1,25 +1,25 @@
 # 📚Learning Management System
 
-La Institución educativa ABC, en aras de mejorar la calidad de educación que imparte, ha decidido implementar una herramienta que les permita a la comunidad educativa (estudiantes, docentes y administrativos) acceder a la información de forma práctica y potenciar la experiencia de aprendizaje.
+Prototipo de un sistema de gestión de aprendizaje para la Institución ABC. El catálogo permite explorar cursos sin una cuenta. El panel administrativo de demostración permite practicar la gestión de cursos, docentes, módulos y lecciones.
 
 
 
 ## 🌐Demo en vivo
 
-[Ver  Learning Management System en vivo](https://sunny-meringue-202d8e.netlify.app/)
+[Ver Learning Management System en vivo](https://sunny-meringue-202d8e.netlify.app/)
+
+![Catálogo del LMS con tres cursos de demostración](docs/catalogo.jpg)
 
 
 
-## Caracteristicas Principales
+## Características principales
 
-- 🏠**Exploracion de cursos** (muestra todos los cursos registrados )
-- 🔐**Autenticación de usuarios**( validacion del admin)
-- **Dashboard principal**(Pagina principal )
-- **Panel de docentes** (Sistema CRUD de docentes)
-- **Panel de cursos, modulos y lecciones** (Sistema CRUD de cursos, modulos y lecciones
-- **Diseño responsive** (completamente adaptado a móviles hasta 400px)
-- 💾 **Persistencia de datos** con JSON Server
-- 🧠 **Interfaz moderna y accesible**, basada en tipografías Poppins y Playfair Display
+- 🏠 **Catálogo público** de cursos, con sus docentes y módulos.
+- 🔐 **Acceso administrativo de demostración** y panel con un resumen de contenidos.
+- **Panel de docentes** para crear, editar, consultar y eliminar registros.
+- **Panel de cursos, módulos y lecciones** para organizar contenidos y recursos.
+- **Diseño adaptable** para escritorio y móvil.
+- 💾 **Persistencia local** mediante `localStorage`. El navegador carga datos ficticios en la primera visita.
 
 
 
@@ -27,7 +27,7 @@ La Institución educativa ABC, en aras de mejorar la calidad de educación que i
 
 ```txt
 
-📁 proyecto-javascript
+📁 Learning-Management-System
 │
 ├── 📁 css
 │   ├── layout.css
@@ -45,6 +45,8 @@ La Institución educativa ABC, en aras de mejorar la calidad de educación que i
 │   ├── docentes.js
 │   └── modulos.js
 │
+├── 📁 docs
+│   └── catalogo.jpg
 ├── index.html
 └── README.md
 
@@ -56,13 +58,11 @@ La Institución educativa ABC, en aras de mejorar la calidad de educación que i
 
 
 
-| Tecnologia                           | Uso                                      |
-| :----------------------------------- | :--------------------------------------- |
-| **HTML5 / CSS3                       | Estructura y diseño visual del proyecto  |
-| **JavaScript (ES6+)**                | Lógica principal y componentes dinámicos |
-| **Web Components**                   | Modularización de las vistas             |
-| **Font: Poppins & Playfair Display** | Tipografía moderna y elegante            |
-| **Responsive Design**                | Adaptación a pantallas menores de 400px  |
+| Tecnología | Uso |
+| :--- | :--- |
+| **HTML5 / CSS3** | Estructura, diseño y adaptación a pantallas pequeñas |
+| **JavaScript** | Navegación, búsqueda y gestión de registros |
+| **localStorage** | Datos de muestra y cambios guardados en el navegador |
 
 
 
@@ -72,26 +72,30 @@ La Institución educativa ABC, en aras de mejorar la calidad de educación que i
 
 ### 1️⃣ Clonar el repositorio
 
-```
-git clone https://github.com/tuusuario/hotel-reservas.git
-cd hotel-reservas
-```
-
-### 2️⃣ Instalar JSON Server
-
-```
-npm install -g json-server
+```bash
+git clone https://github.com/Suarez-26/Learning-Management-System.git
+cd Learning-Management-System
 ```
 
-### 3️⃣ Ejecutar el servidor de datos
+### 2️⃣ Servir los archivos
 
+```bash
+python -m http.server 8000
 ```
-json-server --watch db.json --port 3000
-```
 
-### 4️⃣ Abrir el proyecto
+También puedes servir la carpeta con **Live Server** en VS Code. La aplicación usa archivos estáticos y `localStorage`.
 
-Abre index.html en tu navegador o usa una extensión de servidor local como Live Server en Visual Studio Code.
+### 3️⃣ Abrir el proyecto
+
+Abre [localhost:8000](http://localhost:8000) y explora el catálogo. En una sesión nueva aparecen tres cursos, tres docentes y una cuenta administrativa ficticia.
+
+### 4️⃣ Probar el panel
+
+1. Selecciona **Acceso Administrativo** e inicia sesión con `admin@example.com` y `admin123`.
+2. En **Cursos**, crea un curso de prueba con un código, un nombre, una descripción y un docente.
+3. Vuelve al catálogo público y recarga la página. El curso debe seguir apareciendo.
+
+> El acceso se valida en el navegador y sirve para demostrar la interfaz. Usa datos ficticios. Si ya tienes datos guardados de otra visita, prueba en una ventana privada para cargar los ejemplos desde cero.
 
 
 
@@ -108,5 +112,5 @@ Este proyecto fue desarrollado con fines académicos. Puedes usarlo, modificarlo
 - 📧 Email: [santiago.suarezh26@gmail.com](mailto:santiago.suarezh26@gmail.com)
 - 🐙 GitHub: [Suarez-26](https://github.com/Suarez-26)
 - 💼 LinkedIn: [Santiago Suarez](https://www.linkedin.com/in/santiago-suarez-hern%C3%A1ndez-9303a6382/)
-- 🌐 Portafolio: https://tu-portfolio.com
+- 🌐 Portafolio: [Ver sitio](https://profileweb1.netlify.app/)
 
