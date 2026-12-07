@@ -8,6 +8,8 @@ Prototipo de un sistema de gestión de aprendizaje para la Institución ABC. El 
 
 [Ver Learning Management System en vivo](https://sunny-meringue-202d8e.netlify.app/)
 
+> **Nota sobre la demo en Netlify:** El sitio publicado sirve actualmente una captura estática anterior (commit `f08e4e45`, con cuenta de demostración `admin@abc.edu.co / admin123`), ya que este repositorio no tiene despliegue automático conectado por webhook a Netlify. Para probar la versión más reciente de `main` (con cuenta ficticia `admin@example.com / admin123`), ejecuta los pasos de instalación local indicados abajo.
+
 ![Catálogo del LMS con tres cursos de demostración](docs/catalogo.jpg)
 
 
